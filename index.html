@@ -406,6 +406,56 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:14px;margi
 .cmt{display:flex;flex-direction:column;gap:8px}
 .rzone{display:flex;flex-direction:column;gap:10px}
 .rbox{position:relative}
+.rpit{flex-direction:row;align-items:flex-end;gap:6px;padding:52px 54px 8px;margin-top:-44px}
+@media (max-width:560px){.rpit{padding:52px 40px 8px}}
+.rpit.lefty{flex-direction:row-reverse}
+.rcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding-bottom:10px}
+.rpit.lefty .rcol{align-items:flex-end}
+.rcol .tg{justify-content:flex-start}.rpit.lefty .rcol .tg{justify-content:flex-end}
+.rcol .today{margin:0;text-align:left;font-size:13px}
+.rcol .shimo{margin:0;justify-content:flex-start;font-size:11.5px;white-space:nowrap;color:#8a7f78;gap:6px;opacity:.85}
+.rcol .shimo input{width:14px;height:14px;margin:0;accent-color:#8a7f78;flex:none}
+.rpit.lefty .rcol .shimo{flex-direction:row-reverse;align-self:flex-end}
+.rpit.lefty .rcol .today{text-align:right}
+.rcol .cmtpill{width:auto;min-height:36px;padding:4px 12px}
+.coach{position:fixed;inset:0;z-index:50;opacity:0;transition:opacity .35s ease;cursor:pointer}
+.coach.on{opacity:1}
+.cspot{position:fixed;border-radius:50%;box-shadow:0 0 0 9999px rgba(10,7,6,.78),0 0 0 4px rgba(255,210,31,.9) inset,0 0 30px 8px rgba(255,210,31,.45);pointer-events:none}
+.cbub{position:fixed;transform:translateY(-100%);background:var(--yel);color:#1d1714;border:2.5px solid #1d1714;border-radius:16px;padding:10px 14px;font-weight:800;font-size:17px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.45);text-align:center;box-sizing:border-box;white-space:nowrap}
+.cbub small{display:block;font-weight:700;font-size:12px;margin-top:3px;opacity:.8}
+.cbub::after{content:"";position:absolute;bottom:-12px;right:22px;border:12px solid transparent;border-bottom:0;border-top-color:#1d1714}
+.cbub::before{content:"";position:absolute;bottom:-8px;right:25px;border:9px solid transparent;border-bottom:0;border-top-color:var(--yel);z-index:1}
+.cbub.l::after{right:auto;left:22px}.cbub.l::before{right:auto;left:25px}
+.chand{position:fixed;font-size:40px;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));animation:ctap 1.1s ease-in-out infinite;transform-origin:50% 0}
+@keyframes ctap{0%,100%{transform:translate(0,10px) scale(1)}45%{transform:translate(0,-6px) scale(1)}55%{transform:translate(0,-6px) scale(.88)}70%{transform:translate(0,-2px) scale(1)}}
+@media (prefers-reduced-motion:reduce){.chand{animation:none}.coach{transition:none}}
+.pit2 .fine{color:#6f645d;font-size:12px}
+.pit2{position:relative;z-index:3;background:#140f0d;padding:4px 54px 18px;margin-top:-1px}
+@media (max-width:560px){.pit2{padding:4px 40px 16px}}
+.radial{position:relative;flex:none}
+.rseg{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rseg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rseg path{stroke-width:2.5;transition:filter .1s,transform .1s}
+.rseg span{position:absolute;font-weight:700;font-size:12.5px;letter-spacing:.04em;line-height:1.15;text-align:center;white-space:nowrap;pointer-events:none}
+.rseg.u path{fill:var(--yel);stroke:var(--yel)}.rseg.u span{color:#1d1714;font-size:14px;font-weight:800;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.08em}
+.rseg.m path{fill:rgba(201,191,180,.16);stroke:#c9bfb4}.rseg.m span{color:#fff}
+.rseg.s path{fill:rgba(143,166,234,.16);stroke:#8fa6ea}.rseg.s span{color:#fff}
+.rseg.a path{fill:rgba(138,127,120,.12);stroke:#8a7f78;stroke-dasharray:6 4}.rseg.a span{color:#e9e1da;font-size:11.5px;line-height:1.2}
+.rseg:active:not(:disabled) path{filter:brightness(1.25)}
+.rseg:disabled{cursor:not-allowed}
+.rseg:disabled path{fill:rgba(255,255,255,.05)!important;stroke:rgba(255,255,255,.16)!important;stroke-dasharray:none}
+.rseg:disabled span{color:#7d726b!important}
+.rplay{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--yel);box-shadow:0 0 0 4px rgba(255,210,31,.25),0 6px 16px rgba(0,0,0,.5);z-index:2}
+.rplay:not(.seen){animation:rpulse 1.6s ease-in-out infinite}
+@keyframes rpulse{0%,100%{box-shadow:0 0 0 4px rgba(255,210,31,.25),0 6px 16px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 12px rgba(255,210,31,.12),0 6px 16px rgba(0,0,0,.5)}}
+.rplay svg{width:46%;height:46%}
+.rlab{position:absolute;width:72px;margin:0;text-align:center;font-size:12px;font-weight:700;color:#fff;line-height:1.25}
+.rlab small{display:block;color:#c9bfb4;font-size:11.5px}
+.rhint{position:absolute;top:4px;margin:0;font-size:11.5px;color:#c9bfb4;max-width:110px;line-height:1.3}
+.rcmt{position:absolute;left:0;right:0;top:0;bottom:0;z-index:3;display:flex}
+.rcmt .cdone{white-space:nowrap;padding:8px 14px}.rcmt .sw{font-size:12px}.rcmt .crow{gap:6px}
+.rcmt .cmt.open{position:relative;inset:auto;flex:1;background:#1d1714;border:2px solid #ffd21f;border-radius:16px;padding:10px}
+@media (prefers-reduced-motion:reduce){.rplay:not(.seen){animation:none}}
 .rgrid[inert]{visibility:hidden}
 .cmt.open{position:absolute;inset:0;box-sizing:border-box;gap:8px;z-index:2}
 .cmt.open textarea{flex:1;min-height:0;resize:none;height:auto}
@@ -433,7 +483,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:14px;margi
 </head>
 <body>
 <header class="top"><div class="in">
-  <div class="brand"><h1 class="telop">UKETA</h1><p>漫才とコントを観て、評価して、自分の笑いのツボを知る <button class="ver" data-act="news" id="verBtn">v1.3.010 · 更新履歴</button><small class="ccount" id="ccount"></small></p><div class="acct" id="acct"></div></div>
+  <div class="brand"><h1 class="telop">UKETA</h1><p>漫才とコントを観て、評価して、自分の笑いのツボを知る <button class="ver" data-act="news" id="verBtn">v1.3.011 · 更新履歴</button><small class="ccount" id="ccount"></small></p><div class="acct" id="acct"></div></div>
   <nav class="tabs">
     <a href="#watch" data-v="watch">寄席</a>
     <a href="#oneman" data-v="oneman">ワンマン</a>
@@ -495,10 +545,10 @@ const FMT={m:'漫才',k:'コント',b:'漫才・コント',p:'ピン'};
 const R={'1':'ウケた','0':'まあまあ','-1':'スベった','-2':'途中でやめた'};
 const RV={'1':100,'0':50,'-1':0,'-2':0,'s1':150,'s0':100,'s-1':50,'s-2':50};
 const sv=e=>e.fav?'s'+e.r:e.r;
-const VERSION='1.3',BUILD='1.3.010';
+const VERSION='1.3',BUILD='1.3.011';
 const ADMIN_EMAIL='james@raymercer.net';
 const CHANGELOG=[
- ['1.3','2026年11月24日',['ワンマンチケットが7本ごとにもらえるように（前は10本ごと）。今までの分もさかのぼって増えています','WBTI診断に「芸名」を。✏️からいつでも変えられて、診断とシェア画像にも名前が出ます。ページもすっきり','寄席の画面をコンパクトに。再生ボタンをタグの横に、ひとことはタップで開くように（書いている間は評価ボタンが隠れます）','ネタのタイプ分けを、芸人ごとではなく1本ずつに。同じ組でもネタによって違うタイプが付きます（今までの記録も新しい分け方で集計し直されます）','ネタが172本から520本に、芸人さんも73組から115組に。タイムマシーン3号、さまぁ～ず、四千頭身、かが屋、千鳥…やっと呼べました','★推す！はカウントダウン式に。幕が閉まるまでの3秒で決めてください。迷ったら推す','評価ボタンの上に「ひとこと」。自分用メモです。「開発者にも送る」にチェックすると開発者にも届きます（悪口はお手柔らかに）','新タブ「アンケート」。観たい組、欲しい機能、なんでもどうぞ。全部読みます','はじめての人は寄席から。3本でワンマン解禁＆チケット1枚プレゼント、20本で記録とWBTI診断が解禁。焦らず観てください','そのほか：収録数を表示、記録にひとことを表示、細かい改善']],
+ ['1.3','2026年11月30日',['寄席の評価ボタンを▶のまわりの扇形に。左利きモードもあります。迷ったらとにかく▶','ワンマンチケットが7本ごとにもらえるように（前は10本ごと）。今までの分もさかのぼって増えています','WBTI診断に「芸名」を。✏️からいつでも変えられて、診断とシェア画像にも名前が出ます。ページもすっきり','寄席の画面をコンパクトに。再生ボタンをタグの横に、ひとことはタップで開くように（書いている間は評価ボタンが隠れます）','ネタのタイプ分けを、芸人ごとではなく1本ずつに。同じ組でもネタによって違うタイプが付きます（今までの記録も新しい分け方で集計し直されます）','ネタが172本から520本に、芸人さんも73組から115組に。タイムマシーン3号、さまぁ～ず、四千頭身、かが屋、千鳥…やっと呼べました','★推す！はカウントダウン式に。幕が閉まるまでの3秒で決めてください。迷ったら推す','評価ボタンの上に「ひとこと」。自分用メモです。「開発者にも送る」にチェックすると開発者にも届きます（悪口はお手柔らかに）','新タブ「アンケート」。観たい組、欲しい機能、なんでもどうぞ。全部読みます','はじめての人は寄席から。3本でワンマン解禁＆チケット1枚プレゼント、20本で記録とWBTI診断が解禁。焦らず観てください','そのほか：収録数を表示、記録にひとことを表示、細かい改善']],
  ['1.2','2026年11月21日',['新タブ「ワンマン」：寄席で10本観るごとにチケット1枚。推しのネタを好きなだけ…じゃなくて1本だけ観られます。好きな組ばかり観てると偏るので','ネタが64本から172本に。ピン芸人15人も仲間入り（R-1王者など）。ひとりで全部背負う人たちです','「ウケた」のあと、幕が閉まるあいだに★「推す！」。推したネタは記録からすぐ観直せます。推しは点数も＋50点、えこひいきです','ネタの頭から再生。前説や出囃子は飛ばします。早く本題に入りたいあなたへ','「成績表」は「WBTI診断」に。推しスタイルTOP3、ボケ派かツッコミ派か、ピン芸の点数も。あなたのツボ、丸裸です','そのほか：「観る」→「寄席」、「途中で飽きた」→「途中でやめた」（言い方は大事）、タグ約30種類、「ゴールデンタイム」設定（下ネタ控えめ）、漫才派・コント派の判定をゆるめに、「好きな尺」、バックアップのボタンを削除、デザインをいろいろ改善']],
  ['1.1','2026年11月20日',['Googleでログインできるように。スマホでもPCでも同じ記録。逃げられません','成績表に「笑いの診断」を追加。当たっても怒らないでください','記録にスタイルを表示。評価の変更はプルダウンから（うっかり変更防止）','更新履歴を追加。今まさに読んでるやつです','デザインを改善']],
  ['1.0','2026年11月20日',['UKETAとして公開','寄席の舞台で1本ずつ観る形式に。選り好みはさせません','「途中で飽きた」を追加。評価はYouTubeで観てから。観てない人の評価は聞いてません','視聴時間とベスト尺','全部日本語に。日本語話せないとお笑いは難しいよね・・・']],
@@ -640,7 +690,7 @@ const hm=sec=>{const m=Math.round((sec||0)/60);return m>=60?Math.floor(m/60)+'�
 const mmss=sec=>Math.floor(sec/60)+':'+String(Math.round(sec%60)).padStart(2,'0');
 const nid=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const score=rs=>rs.length?Math.round(rs.reduce((a,r)=>a+(RV[r]??0),0)/rs.length):null;
-const S={geimei:(()=>{try{return localStorage.getItem('uketa-geimei')||''}catch(e){return ''}})(),entries:[],custom:[],view:'watch',cur:null,played:{},dl:null,fb:null,user:null,mode:'local',star:false,logFav:false};
+const S={lefty:(()=>{try{return localStorage.getItem('uketa-lefty')==='1'}catch(e){return false}})(),geimei:(()=>{try{return localStorage.getItem('uketa-geimei')||''}catch(e){return ''}})(),entries:[],custom:[],view:'watch',cur:null,played:{},dl:null,fb:null,user:null,mode:'local',star:false,logFav:false};
 let F={},T=[],col=null,localDocs={},readyRes,tt;
 const ready=new Promise(r=>readyRes=r);
 const LS='owarai-techo-v1',SS='owarai-techo-now',NS='uketa-noshimo';
@@ -784,6 +834,46 @@ const SHIMO=()=>`<label class="shimo"><input type="checkbox" data-shimo${S.noShi
 function cmtState(v){const dr=S.draft&&S.draft.y===v.y?S.draft:null,txt=dr?String(dr.t||''):'';return {txt,dev:!!(dr&&dr.d),tt:txt.trim(),op:S.cmtOpen===v.y}}
 function cmtEditor(v){const {txt,dev}=cmtState(v);return `<div class="cmt open"><textarea id="cmtT" maxlength="500" placeholder="ひとこと（自分用メモ）　例：ツッコミ最高">${esc(txt)}</textarea><div class="crow"><label class="sw"><input type="checkbox" id="cmtD"${dev?' checked':''}><i aria-hidden="true"></i><span>開発者にも送る</span></label><button type="button" class="cdone" data-act="cmtclose">完了</button></div></div>`}
 function cmtPill(v){const {tt,dev,op}=cmtState(v);return `<button type="button" class="cmtpill${tt?' has':''}${op?' on':''}" data-act="${op?'cmtclose':'cmtopen'}" aria-expanded="${op}">💬 ${tt?esc(tt.length>7?tt.slice(0,7)+'…':tt)+(dev?' <small>✉</small>':''):'ひとこと'}<b aria-hidden="true">${op?'▴':'▾'}</b></button>`}
+const RB={W:176,H:186,r0:30,r1:36,r2:104};
+function radial(v,p){
+  const L=!!S.lefty,{W,H,r0,r1,r2}=RB,cx=L?r0+4:W-r0-4,cy=108,op=S.cmtOpen===v.y;
+  const segs=[['1','u','ウケた'],['0','m','まあまあ'],['-1','s','スベった'],['-2','a','途中で\nやめた']];
+  const A0=90,SPAN=135,GAP=3,each=(SPAN-GAP*3)/4;
+  const pt=(r,a)=>{const t=(L?180-a:a)*Math.PI/180;return [cx+r*Math.cos(t),cy-r*Math.sin(t)]};
+  const f=n=>n.toFixed(1);
+  const seg=(k,c,lab,i)=>{const a=A0+i*(each+GAP),b=a+each,[x1,y1]=pt(r2,a),[x2,y2]=pt(r2,b),[x3,y3]=pt(r1,b),[x4,y4]=pt(r1,a),sw=L?1:0;
+    const d=`M${f(x1)} ${f(y1)}A${r2} ${r2} 0 0 ${sw} ${f(x2)} ${f(y2)}L${f(x3)} ${f(y3)}A${r1} ${r1} 0 0 ${1-sw} ${f(x4)} ${f(y4)}Z`;
+    const mid=(a+b)/2,[lx,ly]=pt((r1+r2)/2+2,mid),rot=(L?-1:1)*(k==='1'?90-mid:180-mid);
+    return `<button type="button" class="rseg ${c}" data-rate="${k}" style="clip-path:path('${d}')"${p&&!op?'':' disabled'} aria-label="${lab.replace('\n','')}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}"/></svg><span style="left:${f(lx)}px;top:${f(ly)}px;transform:translate(-50%,-50%) rotate(${f(rot)}deg)">${lab.split('\n').map(esc).join('<br>')}</span></button>`};
+  return `<div class="radial${L?' l':''}${p?' on':''}" style="width:${W}px;height:${H}px" role="group" aria-label="評価">
+    ${segs.map((x,i)=>seg(...x,i)).join('')}
+    <a class="rplay${p?' seen':''}" style="left:${cx-r0}px;top:${cy-r0}px;width:${r0*2}px;height:${r0*2}px" href="${ytUrl(v.y,v.s)}" target="_blank" rel="noopener" data-play="${esc(v.y)}" aria-label="YouTubeで観る（${mmss(v.d)}）">${PLAY_SVG}</a>
+    <p class="rlab" style="left:${cx-36}px;top:${cy+r0+3}px">YouTubeへ<small>${mmss(v.d)}</small></p>
+    ${op?`<div class="rcmt">${cmtEditor(v)}</div>`:''}
+  </div>`}
+/* first-visit-of-the-day coach mark on the ▶ */
+let IDLE_T=0;function idleReset(){clearTimeout(IDLE_T);IDLE_T=setTimeout(()=>maybeCoach(true),5000)}
+['pointerdown','keydown','scroll','touchstart','wheel'].forEach(t=>window.addEventListener(t,()=>{if(!document.querySelector('.coach'))idleReset()},{passive:true,capture:true}));
+function coachDay(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function maybeCoach(idle){
+  if(S.view!=='watch'||document.querySelector('.coach')||S.cmtOpen||S.anim)return;
+  if(!idle){try{if(localStorage.getItem('uketa-coach')===coachDay())return}catch(e){}}
+  const btn=document.querySelector('.rplay:not(.seen)');if(!btn)return;
+  try{localStorage.setItem('uketa-coach',coachDay())}catch(e){}
+  btn.scrollIntoView({block:'center',behavior:'instant'});
+  const ov=document.createElement('div');ov.className='coach';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','使い方');
+  ov.innerHTML='<div class="cspot"></div><div class="cbub">とにかくどんどん観よう！<small>この ▶ をタップしてYouTubeへ</small></div><div class="chand" aria-hidden="true">👆</div>';
+  document.body.appendChild(ov);
+  const place=()=>{const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width/2+10,L=!!S.lefty;
+    const sp=ov.querySelector('.cspot');sp.style.cssText=`left:${cx-R}px;top:${cy-R}px;width:${R*2}px;height:${R*2}px`;
+    const bu=ov.querySelector('.cbub');bu.classList.toggle('l',L);const bw=bu.offsetWidth;
+    bu.style.left=Math.max(12,Math.min(window.innerWidth-bw-12,L?cx-24:cx-bw+24))+'px';bu.style.top=(cy-R-16)+'px';
+    const h=ov.querySelector('.chand');h.style.left=(cx+(L?6:-30))+'px';h.style.top=(cy+R-14)+'px'};
+  place();requestAnimationFrame(()=>ov.classList.add('on'));clearTimeout(IDLE_T);
+  const close=()=>{ov.classList.remove('on');window.removeEventListener('resize',place);setTimeout(()=>{ov.remove();idleReset()},350)};
+  window.addEventListener('resize',place);
+  ov.addEventListener('click',ev=>{const r=btn.getBoundingClientRect(),dx=ev.clientX-(r.left+r.width/2),dy=ev.clientY-(r.top+r.height/2);close();if(dx*dx+dy*dy<=(r.width/2+10)**2)btn.click()});
+}
 function renderWatch(force){
   if(S.anim&&!force)return;
   if(!force&&document.activeElement&&document.activeElement.id==='cmtT'&&S.cur&&VID[S.cur]&&rated()[S.cur]==null)return;
@@ -795,23 +885,25 @@ function renderWatch(force){
   st.innerHTML=`${CURT}<div class="boards">
     <h2 class="ttl telop" style="font-size:${tz}px">「${esc(t)}」</h2>
     <div class="scene" style="height:${Math.max(200,mk.h+4)}px">${mk.html}${prop}</div>
-    <div class="play"><div class="pl"><div class="tg">${vtags({g,v}).filter(s=>STY[s]).map(s=>`<span>${STY[s]}</span>`).join('')}</div></div><div class="pr"><a href="${ytUrl(v.y,v.s)}" target="_blank" rel="noopener" data-play="${esc(v.y)}" aria-label="YouTubeで観る（${mmss(v.d)}）">${PLAY_SVG}</a><p>YouTubeへ</p><small class="dur">${mmss(v.d)}</small></div></div>
   </div>
-  <div class="pit">
-    <div class="rzone">${cmtPill(v)}<div class="rbox">${S.cmtOpen===v.y?cmtEditor(v):''}<div class="rgrid" role="group" aria-label="評価"${S.cmtOpen===v.y?' aria-hidden="true" inert':''}>
-      <button type="button" class="rb u" data-rate="1"${p?'':' disabled'}>ウケた</button>
-      <button type="button" class="rb m" data-rate="0"${p?'':' disabled'}>まあまあ</button>
-      <button type="button" class="rb s" data-rate="-1"${p?'':' disabled'}>スベった</button>
-      <button type="button" class="rb a" data-rate="-2"${p?'':' disabled'}>途中でやめた</button>
-    </div></div></div>
-    <p class="today">今日の評価 ${todayN}本</p>${FINE}${SHIMO()}
-  </div>`;
+  <div class="pit rpit${S.lefty?' lefty':''}">
+    <div class="rcol">
+      <div class="tg">${vtags({g,v}).filter(s=>STY[s]).map(s=>`<span>${STY[s]}</span>`).join('')}</div>
+      ${cmtPill(v)}
+      <p class="today">今日の評価 <b>${todayN}</b>本</p>
+      <label class="shimo lh"><input type="checkbox" data-lefty${S.lefty?' checked':''}> 左利き</label>
+      ${SHIMO()}
+    </div>
+    ${radial(v,p)}
+  </div>
+  <div class="pit2">${FINE}</div>`;
+  setTimeout(maybeCoach,450);idleReset();
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const RM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 async function rateCur(r){
   const y=S.cur;if(!y||!VID[y]||S.anim)return;const {g,v}=VID[y],id='v-'+y,st=$('#stage');r=String(r);
-  S.anim=true;S.later=false;st.classList.add('busy');st.querySelectorAll('.rb').forEach(b=>b.disabled=true);
+  S.anim=true;S.later=false;st.classList.add('busy');st.querySelectorAll('.rb,.rseg').forEach(b=>b.disabled=true);
   const dr=S.draft&&S.draft.y===y?S.draft:null,memo=dr?String(dr.t||'').trim().slice(0,500):'',toDev=!!(dr&&dr.d&&memo);
   const doc={kind:'w',fav:false,gid:g.id,gname:g.name,vid:y,sec:v.d,title:v.t,url:ytUrl(y,v.s),fmt:v.f,side:v.side||null,styles:(v.tags||g.styles).slice(),r:Number(r),at:new Date().toISOString(),ver:VERSION,...(memo?{note:memo}:{})};
   const n0=yoseN();
@@ -1372,7 +1464,7 @@ document.addEventListener('pointerdown',ev=>{const b=ev.target.closest('[data-om
   b.addEventListener('pointerup',stop);b.addEventListener('pointercancel',stop);b.addEventListener('lostpointercapture',stop)});
 document.addEventListener('keydown',ev=>{if(ev.target.id==='gmIn'){if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();saveGeimei(ev.target.value);S.gmEdit=false;renderStats();toast('芸名を「'+geimei()+'」にしました')}else if(ev.key==='Escape'){S.gmEdit=false;renderStats()}return}const b=ev.target.closest&&ev.target.closest('[data-omar]');if(b&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();const sc=document.querySelector('.omscroll');sc&&sc.scrollBy({left:Number(b.dataset.omar)*sc.clientWidth*.8,behavior:'smooth'})}});
 document.addEventListener('input',ev=>{if(ev.target.id==='admV'){ADM.vq=ev.target.value;ADM.ved=null;ADM.vdel=null;renderAdmVL();return}if(ev.target.id==='omq'){S.omQ=ev.target.value.trim();S.omG=null;renderOneman()}if(ev.target.closest&&ev.target.closest('#enq')&&ev.target.id){S.enqV[ev.target.id]=ev.target.value}if(ev.target.id==='cmtT'&&S.cur){S.draft={y:S.cur,t:ev.target.value,d:!!($('#cmtD')&&$('#cmtD').checked)}}});
-document.addEventListener('change',ev=>{if(ev.target.id==='veF'){ADM.vdraft=vDraft();renderAdmVL();return}
+document.addEventListener('change',ev=>{if(ev.target.matches('[data-lefty]')){S.lefty=ev.target.checked;try{localStorage.setItem('uketa-lefty',S.lefty?'1':'0')}catch(e){}renderWatch(true);return}if(ev.target.id==='veF'){ADM.vdraft=vDraft();renderAdmVL();return}
   if(ev.target.id==='cmtD'&&S.cur){S.draft={y:S.cur,t:($('#cmtT')||{}).value||'',d:ev.target.checked};return}
   if(ev.target.id==='lsort'){S.logSort=ev.target.value;renderLog();return}
   if(ev.target.matches('[data-shimo]')){S.noShimo=ev.target.checked;try{localStorage.setItem(NS,S.noShimo?'1':'0')}catch(x){}if(!S.anim){if(S.noShimo&&S.cur&&VID[S.cur]&&vtags(VID[S.cur]).includes('shimo'))S.cur=null;renderWatch()}toast(S.noShimo?'ゴールデンタイム：下ネタがテーマだったり下ネタが多すぎるネタを減らします':'深夜帯：下ネタのネタも出します');return}
@@ -1382,7 +1474,7 @@ document.addEventListener('change',ev=>{if(ev.target.id==='veF'){ADM.vdraft=vDra
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view==='watch')renderWatch()});
 
 function render(){renderTabs();renderLog();if(!unlocked(S.view)){go('watch');return}if(S.view==='watch')renderWatch();if(S.view==='oneman')renderOneman();if(S.view==='stats')renderStats();if(S.view==='enq')renderEnq();if(S.view==='admin')renderAdmin()}
-function go(v){S.view=v;try{history.replaceState(null,'','#'+v)}catch(e){}route(v)}
+function go(v){const co=document.querySelector('.coach');if(co)co.remove();S.view=v;try{history.replaceState(null,'','#'+v)}catch(e){}route(v)}
 function route(force){const v=typeof force==='string'?force:location.hash.slice(1);S.view=['watch','oneman','log','stats','enq','admin'].includes(v)&&unlocked(v)?v:'watch';$$('.view').forEach(x=>x.hidden=x.id!=='v-'+S.view);$$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===S.view?'page':'false'));render()}
 window.addEventListener('hashchange',route);
 loadNow();route();init();
