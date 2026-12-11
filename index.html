@@ -64,6 +64,7 @@ main{padding:20px max(5vw,16px) 64px}
 .pit{position:relative;z-index:3;margin-top:-34px;padding:6px 20px 20px;background:linear-gradient(180deg,rgba(20,15,13,0) 0%,rgba(20,15,13,.9) 34%,#140f0d 100%);display:flex;flex-direction:column;gap:10px}
 .tg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .tg span{background:rgba(255,255,255,.16);font-size:13px;font-weight:700;padding:2px 9px;border-radius:6px}
+.tg span.ag{background:none;border:1.5px solid rgba(255,214,120,.75);color:#ffd678;padding:1px 8px}
 .hint{margin:0;font-size:13px;color:#c9bfb4;text-align:center}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .rb{min-height:52px;border-radius:14px;border:2px solid;font-weight:700;font-size:16px;cursor:pointer;white-space:nowrap}
@@ -484,7 +485,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:14px;margi
 </head>
 <body>
 <header class="top"><div class="in">
-  <div class="brand"><h1 class="telop">UKETA</h1><p>漫才とコントを観て、評価して、自分の笑いのツボを知る <button class="ver" data-act="news" id="verBtn">v1.3.013 · 更新履歴</button><small class="ccount" id="ccount"></small></p><div class="acct" id="acct"></div></div>
+  <div class="brand"><h1 class="telop">UKETA</h1><p>漫才とコントを観て、評価して、自分の笑いのツボを知る <button class="ver" data-act="news" id="verBtn">v1.3.014 · 更新履歴</button><small class="ccount" id="ccount"></small></p><div class="acct" id="acct"></div></div>
   <nav class="tabs">
     <a href="#watch" data-v="watch">寄席</a>
     <a href="#oneman" data-v="oneman">ワンマン</a>
@@ -546,9 +547,10 @@ const FMT={m:'漫才',k:'コント',b:'漫才・コント',p:'ピン'};
 const R={'1':'ウケた','0':'まあまあ','-1':'スベった','-2':'途中でやめた'};
 const RV={'1':100,'0':50,'-1':0,'-2':0,'s1':150,'s0':100,'s-1':50,'s-2':50};
 const sv=e=>e.fav?'s'+e.r:e.r;
-const VERSION='1.3',BUILD='1.3.013';
+const VERSION='1.3',BUILD='1.3.014';
 const ADMIN_EMAIL='james@raymercer.net';
 const CHANGELOG=[
+ ['1.3','2026年12月12日',['ネタに事務所タグ（金色の枠）。どこの芸人さんか一目でわかります','寄席に出るネタを再生回数で重みづけ。有名なネタほど出やすく、マイナーなネタばかり続かないように']],
  ['1.3','2026年11月30日',['寄席の評価ボタンを▶のまわりの扇形に。左利きモードもあります。迷ったらとにかく▶','ワンマンチケットが7本ごとにもらえるように（前は10本ごと）。今までの分もさかのぼって増えています','WBTI診断に「芸名」を。✏️からいつでも変えられて、診断とシェア画像にも名前が出ます。ページもすっきり','寄席の画面をコンパクトに。再生ボタンをタグの横に、ひとことはタップで開くように（書いている間は評価ボタンが隠れます）','ネタのタイプ分けを、芸人ごとではなく1本ずつに。同じ組でもネタによって違うタイプが付きます（今までの記録も新しい分け方で集計し直されます）','ネタが172本から520本に、芸人さんも73組から115組に。タイムマシーン3号、さまぁ～ず、四千頭身、かが屋、千鳥…やっと呼べました','★推す！はカウントダウン式に。幕が閉まるまでの3秒で決めてください。迷ったら推す','評価ボタンの上に「ひとこと」。自分用メモです。「開発者にも送る」にチェックすると開発者にも届きます（悪口はお手柔らかに）','新タブ「アンケート」。観たい組、欲しい機能、なんでもどうぞ。全部読みます','はじめての人は寄席から。3本でワンマン解禁＆チケット1枚プレゼント、20本で記録とWBTI診断が解禁。焦らず観てください','そのほか：収録数を表示、記録にひとことを表示、細かい改善']],
  ['1.2','2026年11月21日',['新タブ「ワンマン」：寄席で10本観るごとにチケット1枚。推しのネタを好きなだけ…じゃなくて1本だけ観られます。好きな組ばかり観てると偏るので','ネタが64本から172本に。ピン芸人15人も仲間入り（R-1王者など）。ひとりで全部背負う人たちです','「ウケた」のあと、幕が閉まるあいだに★「推す！」。推したネタは記録からすぐ観直せます。推しは点数も＋50点、えこひいきです','ネタの頭から再生。前説や出囃子は飛ばします。早く本題に入りたいあなたへ','「成績表」は「WBTI診断」に。推しスタイルTOP3、ボケ派かツッコミ派か、ピン芸の点数も。あなたのツボ、丸裸です','そのほか：「観る」→「寄席」、「途中で飽きた」→「途中でやめた」（言い方は大事）、タグ約30種類、「ゴールデンタイム」設定（下ネタ控えめ）、漫才派・コント派の判定をゆるめに、「好きな尺」、バックアップのボタンを削除、デザインをいろいろ改善']],
  ['1.1','2026年11月20日',['Googleでログインできるように。スマホでもPCでも同じ記録。逃げられません','成績表に「笑いの診断」を追加。当たっても怒らないでください','記録にスタイルを表示。評価の変更はプルダウンから（うっかり変更防止）','更新履歴を追加。今まさに読んでるやつです','デザインを改善']],
@@ -684,6 +686,12 @@ const safeUrl=u=>/^https?:\/\/\S+$/i.test(u||'')?u:'';
 const ytOnly=u=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u||'')?u:'';
 const ytUrl=(y,t)=>'https://www.youtube.com/watch?v='+encodeURIComponent(y)+(t?'&t='+t+'s':'');
 const vtags=x=>(x.v&&x.v.tags)||x.g.styles;
+/* v1.3.014: 事務所 per group (at the time of the neta); per-video override v.ag via admin */
+const AGS={"吉本":'nakagawake tutorial nonstyle punkbooboo waraimeshi robert sissonne trendy korochiki ginshari rice torosalmon wagyu kamaitachi shimofuri chocoplanet milkboy jarujaru magilove mitorizu newyork oswald kuukikaidan sayaka biscuit danseiburanko yoneda sarugorilla reiwa batteries nippon longcoat yadan evers takuro jelladon kaerutei imai tomoda tazuhara yuriyan soshina hamada jinnai exit cowcow ultra slimclub daitaku nichoukenju igoshogi kabeposter mayurika benishoga kyuban hanayama razor kinzoku oideyasu gakutensoku thepunch tomochika onigoe chidori diane sanjino',"人力舎":'untouchable tokyo03 mammy rubbergirl unjash shinku yoshizumi',"タイタン":'bakusho westland',"トゥインクル":'ramens machiura',"松竹芸能":'masudaokada hikorohee',"ホリプロコム":'bananaman summers jishaku',"グレープ":'sandwich shinichi zoffy',"ケイダッシュ":'audrey tombrown yarens',"マセキ":'knights bakarhythm lucifer sanshiro mogu kagaya',"SMA":'baikingu nishikigoi akira zakoshi ikezaki',"サンミュージック":'kamomental pekopa',"ワタナベ":'hanako yonsen rotch amasso haraichi party',"太田プロ":'timemachine arcopeace stretchies',"ASH&D":'loveletters geese',"レモンジャム":'laland',"浅井企画":'nagareboshi',"YOU GO sign":'dow'};
+const AG={};Object.entries(AGS).forEach(([a,ids])=>ids.split(' ').forEach(i=>AG[i]=a));AG['x-タカアンドトシ-mwyxtrho']='吉本';
+const AGLIST=['吉本','人力舎','太田プロ','ワタナベ','マセキ','ホリプロコム','グレープ','SMA','サンミュージック','松竹芸能','浅井企画','タイタン','ケイダッシュ','トゥインクル','ASH&D','レモンジャム','K-PRO','フリー'];
+const agGuess=ch=>{ch=String(ch||'');const M=[[/よしもと|吉本|YNN|漫才劇場|マンゲキ/,'吉本'],[/人力舎/,'人力舎'],[/太田プロ/,'太田プロ'],[/ワタナベ/,'ワタナベ'],[/マセキ/,'マセキ'],[/ホリプロ/,'ホリプロコム'],[/グレープ/,'グレープ'],[/SMA|ソニー・?ミュージックアーティスツ/,'SMA'],[/サンミュージック/,'サンミュージック'],[/松竹/,'松竹芸能'],[/浅井企画/,'浅井企画'],[/タイタン/,'タイタン'],[/ケイダッシュ/,'ケイダッシュ'],[/トゥインクル/,'トゥインクル'],[/ASH/,'ASH&D'],[/レモンジャム/,'レモンジャム'],[/K-PRO/i,'K-PRO']];const h=M.find(([r])=>r.test(ch));return h?h[1]:''};
+const agOf=x=>(x.v&&x.v.ag)||x.g.ag||AG[x.g.id]||'';
 const etags=e=>{const x=VID[e.vid];return (x&&x.v.tags)||e.styles||[]};
 const fside=e=>e.fmt==='p'?(e.side||(VID[e.vid]&&VID[e.vid].v.side)||'k'):e.fmt;
 const YEAR=new Date().getFullYear();
@@ -803,7 +811,11 @@ function pickNext(){
     const weak=Object.entries(st).filter(([,a])=>a.length>=2).map(([k,a])=>[k,score(a)]).sort((a,b)=>a[1]-b[1])[0];
     if(weak&&weak[1]<60){const w=cand.filter(x=>vtags(x).includes(weak[0]));if(w.length)cand=w}
   }
-  return cand[Math.floor(Math.random()*cand.length)].v.y;
+  /* v1.3.014: weighted by popularity so lesser-known neta don't crowd the 寄席 (1万回=1, 10万=2, 100万=3, 1000万=4; under 1万 fades to 0.25) */
+  const w=cand.map(x=>Math.min(4,Math.max(.25,Math.log10((x.v.n||0)+1)-3)));
+  let r=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<cand.length;i++){r-=w[i];if(r<=0)return cand[i].v.y}
+  return cand[cand.length-1].v.y;
 }
 function loadNow(){try{const o=JSON.parse(sessionStorage.getItem(SS)||'{}');if(o.y&&VID[o.y]){S.cur=o.y;if(o.p)S.played[o.y]=true}}catch(e){}}
 function saveNow(){try{sessionStorage.setItem(SS,JSON.stringify({y:S.cur,p:!!S.played[S.cur]}))}catch(e){}}
@@ -889,7 +901,7 @@ function renderWatch(force){
   </div>
   <div class="pit rpit${S.lefty?' lefty':''}">
     <div class="rcol">
-      <div class="tg">${vtags({g,v}).filter(s=>STY[s]).map(s=>`<span>${STY[s]}</span>`).join('')}</div>
+      <div class="tg">${agOf({g,v})?`<span class="ag" title="事務所">${esc(agOf({g,v}))}</span>`:''}${vtags({g,v}).filter(s=>STY[s]).map(s=>`<span>${STY[s]}</span>`).join('')}</div>
       ${cmtPill(v)}
       <p class="today">今日の評価 <b>${todayN}</b>本</p>
       <label class="shimo lh"><input type="checkbox" data-lefty${S.lefty?' checked':''}> 左利き</label>
@@ -906,7 +918,7 @@ async function rateCur(r){
   const y=S.cur;if(!y||!VID[y]||S.anim)return;const {g,v}=VID[y],id='v-'+y,st=$('#stage');r=String(r);
   S.anim=true;S.later=false;st.classList.add('busy');st.querySelectorAll('.rb,.rseg').forEach(b=>b.disabled=true);
   const dr=S.draft&&S.draft.y===y?S.draft:null,memo=dr?String(dr.t||'').trim().slice(0,500):'',toDev=!!(dr&&dr.d&&memo);
-  const doc={kind:'w',fav:false,gid:g.id,gname:g.name,vid:y,sec:v.d,title:v.t,url:ytUrl(y,v.s),fmt:v.f,side:v.side||null,styles:(v.tags||g.styles).slice(),r:Number(r),at:new Date().toISOString(),ver:VERSION,...(memo?{note:memo}:{})};
+  const doc={kind:'w',fav:false,gid:g.id,gname:g.name,vid:y,sec:v.d,title:v.t,url:ytUrl(y,v.s),fmt:v.f,side:v.side||null,styles:(v.tags||g.styles).slice(),ag:agOf({g,v})||null,r:Number(r),at:new Date().toISOString(),ver:VERSION,...(memo?{note:memo}:{})};
   const n0=yoseN();
   const saving=put(id,doc),uke=r==='1',rm=RM();S.draft=null;S.cmtOpen=null;
   if(toDev)sendFeedback({source:'comment',kind:'comment',text:memo,vid:y,gid:g.id,gname:g.name,title:v.t,r:Number(r)});
@@ -1217,7 +1229,7 @@ async function enqSend(){
 /* v1.3: videos added on the spot by the admin (Firestore `catalog`, public read) */
 function applyOvr(x){const e=x&&VID[x.y];if(!e)return false;
   if(x.del){e.g.v=e.g.v.filter(v=>v!==e.v);delete VID[x.y];if(!e.g.v.length){const i=CAT.indexOf(e.g);if(i>=0)CAT.splice(i,1)}return true}
-  if(x.t!=null&&x.t!=='')e.v.t=x.t;if(x.s!=null)e.v.s=x.s;if(x.f)e.v.f=x.f;if(x.side!==undefined)e.v.side=x.side;if(Array.isArray(x.tags))e.v.tags=x.tags.slice();
+  if(x.t!=null&&x.t!=='')e.v.t=x.t;if(x.s!=null)e.v.s=x.s;if(x.f)e.v.f=x.f;if(x.side!==undefined)e.v.side=x.side;if(Array.isArray(x.tags))e.v.tags=x.tags.slice();if(x.ag!=null)e.v.ag=x.ag||null;
   if(x.gid&&x.gid!==e.g.id){const ng=CAT.find(c=>c.id===x.gid);if(ng){e.g.v=e.g.v.filter(v=>v!==e.v);if(!e.g.v.length){const i=CAT.indexOf(e.g);if(i>=0)CAT.splice(i,1)}ng.v.push(e.v);VID[x.y]={g:ng,v:e.v}}}
   return true}
 const ytThumb=y=>'https://i.ytimg.com/vi/'+encodeURIComponent(y)+'/mqdefault.jpg';
@@ -1229,25 +1241,26 @@ function admVList(){
   const L=Object.values(VID).filter(({g,v})=>(g.name+' '+(g.ro||'')+' '+v.t+' '+v.y).toLowerCase().includes(q)).slice(0,40);
   if(!L.length)return '<p class="note2">見つかりませんでした。</p>';
   return `<div class="res">${L.map(({g,v})=>{const ed=ADM.ved===v.y,dl=ADM.vdel===v.y;
-    return `<div class="rc vr${ed?' ed':''}">${admThumb(v.y,null,false,v.s)}<div class="vt"><b>${esc(g.name)}「${esc(cleanTitle(v.t))}」</b><small>${{m:'漫才',k:'コント',p:'ピン'}[v.f]||''} · ${mmss(v.d)} · 開始${v.s||0}秒${v.extra?' · 追加分':''}</small><small class="vtg">${(v.tags||g.styles||[]).filter(k=>STY[k]).map(k=>`<span${k==='shimo'?' class="sh"':''}>${STY[k]}</span>`).join('')}</small>
+    return `<div class="rc vr${ed?' ed':''}">${admThumb(v.y,null,false,v.s)}<div class="vt"><b>${esc(g.name)}「${esc(cleanTitle(v.t))}」</b><small>${{m:'漫才',k:'コント',p:'ピン'}[v.f]||''} · ${mmss(v.d)} · 開始${v.s||0}秒${agOf({g,v})?' · '+esc(agOf({g,v})):''}${v.extra?' · 追加分':''}</small><small class="vtg">${(v.tags||g.styles||[]).filter(k=>STY[k]).map(k=>`<span${k==='shimo'?' class="sh"':''}>${STY[k]}</span>`).join('')}</small>
     ${ed?(()=>{const D=ADM.vdraft||{},T=ADM.vtg||[],f=D.f||v.f,gn=D.g!=null?D.g:g.name;return `<div class="vedit">
       <label>表示タイトル<input id="veT" value="${esc(D.t!=null?D.t:v.t)}"></label>
       <label>組<input id="veG" list="vegl" value="${esc(gn)}"><datalist id="vegl">${CAT.map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist></label>
       <div class="row2"><label>形式<select id="veF">${[['m','漫才'],['k','コント'],['p','ピン']].map(([k,l])=>`<option value="${k}"${f===k?' selected':''}>${l}</option>`).join('')}</select></label>
       ${f==='p'?`<label>ピンの種類<select id="veSd">${[['m','漫談（漫才扱い）'],['k','ひとりコント']].map(([k,l])=>`<option value="${k}"${(D.sd||v.side||'k')===k?' selected':''}>${l}</option>`).join('')}</select></label>`:''}
       <label>開始（秒）<input id="veS" type="number" min="0" value="${D.s!=null?D.s:(v.s||0)}"></label></div>
+      <label>事務所 <small>（ネタ当時）</small><input id="veA" list="veal" value="${esc(D.a!=null?D.a:agOf({g,v}))}"><datalist id="veal">${AGLIST.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label>
       <label>タグ <small>（${T.length}個${T.includes('shimo')?' · 下ネタあり':''}）</small></label><div class="chips2">${Object.keys(STY).map(k=>`<button type="button" class="${T.includes(k)?'on':''}${k==='shimo'?' sh':''}" data-act="admvtag" data-k="${k}">${STY[k]}</button>`).join('')}</div>
       <div class="row2"><button class="btn2" data-act="admvcancel" style="background:var(--chip);color:var(--ink)">やめる</button><button class="btn2" data-act="admvsave" data-y="${esc(v.y)}">保存</button></div></div>`})()
       :`<div class="vbtn"><button class="lnk" data-act="admvedit" data-y="${esc(v.y)}">✏️ 編集</button>${dl?`<span class="note2">本当に削除？</span><button class="lnk" data-act="admvdel2" data-y="${esc(v.y)}"><b>削除する</b></button><button class="lnk" data-act="admvcancel">やめる</button>`:`<button class="lnk" data-act="admvdel" data-y="${esc(v.y)}">🗑 削除</button>`}</div>`}</div></div>`}).join('')}</div>${L.length===40?'<p class="note2">40件まで表示しています。もっと絞り込んでください。</p>':''}`;
 }
 function renderAdmVL(){const el=$('#admVL');if(el)el.innerHTML=admVList()}
-function vDraft(){const g=id=>{const e=$(id);return e?e.value:undefined};return {t:g('#veT'),g:g('#veG'),f:g('#veF'),sd:g('#veSd'),s:g('#veS')}}
+function vDraft(){const g=id=>{const e=$(id);return e?e.value:undefined};return {t:g('#veT'),g:g('#veG'),f:g('#veF'),sd:g('#veSd'),s:g('#veS'),a:g('#veA')}}
 async function admVSave(y){
   const e=VID[y];if(!e||!S.fb)return;const {fs,db}=S.fb;const D=vDraft();
   const t=String(D.t||'').trim(),sv=Math.max(0,parseInt(D.s,10)||0),f=D.f||e.v.f,side=f==='p'?(D.sd||e.v.side||'k'):null,tags=(ADM.vtg||[]).filter(k=>STY[k]);
   if(!t)return toast('表示タイトルを入れてください');if(!tags.length)return toast('タグを1つ以上選んでください');
   const gn=String(D.g||'').trim(),ng=CAT.find(c=>c.name===gn);if(!ng)return toast('組は既存の組から選んでください');
-  const ch={t,s:sv,f,side,tags,gid:ng.id};
+  const ag=String(D.a||'').trim().slice(0,30);const ch={t,s:sv,f,side,tags,gid:ng.id,ag};
   try{
     if(e.v.extra)await fs.setDoc(fs.doc(db,'catalog',y),{...ch,gname:ng.name},{merge:true});
     else await fs.setDoc(fs.doc(db,'catalog','o_'+y),{o:true,y,...ch,gname:ng.name,t0:e.v.t,at:new Date().toISOString(),by:ADMIN_EMAIL},{merge:true});
@@ -1265,8 +1278,8 @@ async function admVDel(y){
 function addExtra(x){
   if(!x||!x.y||VID[x.y])return false;
   let g=CAT.find(c=>c.id===x.gid)||CAT.find(c=>c.name===x.gname);
-  if(!g){g={id:x.gid||('x-'+x.y),name:x.gname,ro:x.gro||'',fmt:x.gfmt||(x.f==='p'?'p':x.f)||'m',styles:(x.tags||[]).slice(0,2),peak:x.peak||null,fan:x.peak?Math.min(75,Math.max(12,YEAR-x.peak+16)):null,note:x.gnote||'',v:[],extra:true};CAT.push(g)}
-  const v={y:x.y,f:x.f||g.fmt,t:x.t||'',n:x.n||0,l:0,d:x.d||0,s:x.s||0,tags:x.tags&&x.tags.length?x.tags:null,side:x.side||null,extra:true};
+  if(!g){g={id:x.gid||('x-'+x.y),name:x.gname,ro:x.gro||'',fmt:x.gfmt||(x.f==='p'?'p':x.f)||'m',styles:(x.tags||[]).slice(0,2),peak:x.peak||null,fan:x.peak?Math.min(75,Math.max(12,YEAR-x.peak+16)):null,note:x.gnote||'',ag:x.gag||null,v:[],extra:true};CAT.push(g)}
+  const v={y:x.y,f:x.f||g.fmt,t:x.t||'',n:x.n||0,l:0,d:x.d||0,s:x.s||0,tags:x.tags&&x.tags.length?x.tags:null,side:x.side||null,ag:x.ag||null,extra:true};
   g.v.push(v);VID[x.y]={g,v};return true;
 }
 async function loadExtras(){
@@ -1308,6 +1321,7 @@ function renderAdmin(){
     <label>ネタの題名<input id="afT" value="${esc(P.t)}"></label>
     <div class="row2"><label>形式<select id="afF">${[['m','漫才'],['k','コント'],['p','ピン']].map(([k,l])=>`<option value="${k}"${P.f===k?' selected':''}>${l}</option>`).join('')}</select></label>
     <label>開始（秒）<input id="afS" type="number" min="0" value="${P.s||0}"></label></div>
+    <label>事務所 <small>（ネタ当時）</small><input id="afA" list="afal" value="${esc(P.ag!=null?P.ag:((CAT.find(g=>g.name===P.gname)&&agOf({g:CAT.find(g=>g.name===P.gname)}))||agGuess(P.ch)))}"><datalist id="afal">${AGLIST.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label>
     <label>タグ</label><div class="chips2">${Object.keys(STY).map(k=>`<button type="button" class="${P.tags.includes(k)?'on':''}" data-act="admtag" data-k="${k}">${STY[k]}</button>`).join('')}</div>
     <p class="note2">${esc(P.ch)} · ${mmss(P.d)} · <a href="${ytUrl(P.y)}" target="_blank" rel="noopener">YouTubeで確認</a>（前説が長いときは開始秒を入れてください）</p>
     <div class="row2"><button class="btn2" data-act="admcancel" style="background:var(--chip);color:var(--ink)">やめる</button><button class="btn2 red" data-act="admadd">追加する</button></div></div>`:''}
@@ -1352,8 +1366,8 @@ async function admAdd(){
   const gname=String($('#afG').value||'').trim(),t=String($('#afT').value||'').trim(),f=$('#afF').value,s=Math.max(0,parseInt($('#afS').value,10)||0);
   if(!gname||!t)return toast('組名と題名を入れてください');
   if(VID[P.y])return toast('このネタはもう収録されています');
-  const g=CAT.find(c=>c.name===gname);
-  const doc={y:P.y,gid:g?g.id:('x-'+gname.replace(/\s+/g,'').slice(0,20)+'-'+Date.now().toString(36)),gname,gfmt:g?g.fmt:(f==='p'?'p':f),f,t,n:P.n||0,d:P.d||0,s,tags:P.tags,side:f==='p'?'k':null,at:new Date().toISOString(),by:ADMIN_EMAIL};
+  const g=CAT.find(c=>c.name===gname),ag=String(($('#afA')||{}).value||'').trim().slice(0,30);
+  const doc={y:P.y,ag,...(g?{}:{gag:ag}),gid:g?g.id:('x-'+gname.replace(/\s+/g,'').slice(0,20)+'-'+Date.now().toString(36)),gname,gfmt:g?g.fmt:(f==='p'?'p':f),f,t,n:P.n||0,d:P.d||0,s,tags:P.tags,side:f==='p'?'k':null,at:new Date().toISOString(),by:ADMIN_EMAIL};
   try{await fs.setDoc(fs.doc(db,'catalog',P.y),doc);addExtra(doc);(ADM.extras=ADM.extras||[]).unshift({id:P.y,...doc});ADM.pick=null;ADM.res=null;renderAdmin();renderTabs();toast('追加しました：'+gname+'「'+t+'」')}
   catch(e){toast('追加できませんでした（'+(e&&e.code||'error')+'）。Firebaseのルールを確認してください')}
 }
@@ -1363,7 +1377,7 @@ async function admAct(d,t){
   if(d.act==='admsearch')return admSearch();
   if(d.act==='admpick')return admPick(ADM.res[+d.i]);
   if(d.act==='admcancel'){ADM.pick=null;return renderAdmin()}
-  if(d.act==='admtag'){const P=ADM.pick;if(!P)return;const i=P.tags.indexOf(d.k);i>=0?P.tags.splice(i,1):P.tags.push(d.k);if(P.gname!==$('#afG').value)P.gname=$('#afG').value;P.t=$('#afT').value;P.f=$('#afF').value;P.s=$('#afS').value;return renderAdmin()}
+  if(d.act==='admtag'){const P=ADM.pick;if(!P)return;const i=P.tags.indexOf(d.k);i>=0?P.tags.splice(i,1):P.tags.push(d.k);if(P.gname!==$('#afG').value)P.gname=$('#afG').value;P.t=$('#afT').value;P.f=$('#afF').value;P.s=$('#afS').value;P.ag=$('#afA').value;return renderAdmin()}
   if(d.act==='admadd')return admAdd();
   if(d.act==='admkey'){const k=String(($('#admKey')||{}).value||'').trim();if(!k)return;ADM.key=k;try{localStorage.setItem('uketa-ytkey',k)}catch(e){}if(fsx)fsx.setDoc(fsx.doc(db,'adminconf','yt'),{key:k}).catch(()=>{});toast('検索キーを保存しました');return renderAdmin()}
   if(d.act==='admarch'||d.act==='admunarch'){if(!fsx)return;const A=new Set(ADM.arch||[]);d.act==='admarch'?A.add(d.id):A.delete(d.id);const ids=[...A].filter(id=>(ADM.fb||[]).some(f=>f.id===id));try{await fsx.setDoc(fsx.doc(db,'adminconf','fbarch'),{ids});ADM.arch=ids;renderAdmin();toast(d.act==='admarch'?'アーカイブしました':'戻しました')}catch(e){toast('保存できませんでした（'+(e&&e.code||'error')+'）')}return}
